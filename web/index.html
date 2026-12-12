@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#171226">
+  <title>Submit with Evidence — Auftrag mit Beleg</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/client.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#request-input">Skip to request</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Auftrag mit Beleg</span></div>
+      <span class="environment"><span class="dot" aria-hidden="true"></span> Test portal <span class="header-divider"></span> Synthetic data</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="intro">
+      <div>
+        <h1>Submit with evidence<span>.</span></h1>
+        <p>One reviewed submission. One recoverable receipt. Even after an interruption.</p>
+      </div>
+      <a class="portal-link" href="#portal">Portal records <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <details class="agent-note">
+      <summary>How this specialized agent works</summary>
+      <p>A local intent classifier routes English or German requests to preparation, receipt lookup, or clarification. Fixed synthetic source rules check the submission fields. A human decides whether to record them; the receipt is then read back from the database. This demo uses no generative LLM.</p>
+      <p>Link validation checks HTTPS format and separate project/video addresses. It does not check whether those websites are publicly reachable.</p>
+    </details>
+
+    <div class="stage-board">
+      <div class="stage-board-head">
+        <p>Current station <strong id="current-stage" aria-live="polite">Request</strong></p>
+        <button id="view-toggle" class="view-toggle" type="button" aria-pressed="false">Switch to quiet view</button>
+      </div>
+      <nav class="stations" aria-label="Submission stages">
+      <ol>
+        <li data-stage="request"><a href="#request-panel"><span class="stage-dot" aria-hidden="true"></span><span>Request</span></a></li>
+        <li data-stage="source"><a href="#source-panel"><span class="stage-dot" aria-hidden="true"></span><span>Source</span></a></li>
+        <li data-stage="approval"><a href="#approval-panel"><span class="stage-dot" aria-hidden="true"></span><span>Approval</span></a></li>
+        <li data-stage="tool"><a href="#tool-panel"><span class="stage-dot" aria-hidden="true"></span><span>Tool</span></a></li>
+        <li data-stage="receipt"><a href="#receipt-panel"><span class="stage-dot" aria-hidden="true"></span><span>Receipt</span></a></li>
+      </ol>
+      </nav>
+    </div>
+
+    <div class="layout">
+      <div class="column">
+        <section class="panel panel-request" id="request-panel" aria-labelledby="request-title">
+          <div class="panel-head">
+            <div><h2 id="request-title">Submission request</h2><p>Fictional competition entry</p></div>
+            <button id="load-rejection" class="button text-button" type="button" disabled>Try decline scenario</button>
+          </div>
+          <form id="request-form">
+            <label for="request-input">Request</label>
+            <textarea id="request-input" name="request" rows="2" required spellcheck="false"></textarea>
+            <div class="inputs">
+              <div class="field"><label for="project-url">Project URL</label><input id="project-url" name="projectUrl" type="url" placeholder="https://…" spellcheck="false" autocomplete="off"></div>
+              <div class="field"><label for="video-url">Demo video URL</label><input id="video-url" name="videoUrl" type="url" placeholder="https://…" spellcheck="false" autocomplete="off"></div>
+            </div>
+            <div class="form-actions">
+              <button class="button primary" id="prepare-button" type="submit" disabled>Check request</button>
+              <button class="button secondary" id="use-demo-video" type="button" disabled>Use example video</button>
+            </div>
+            <p class="intake-note" id="intake-summary" aria-live="polite">The local intent check runs when you check a request.</p>
+          </form>
+          <div class="notice" id="request-feedback" role="status" aria-live="polite" aria-atomic="true">
+            <span class="notice-mark" aria-hidden="true">·</span><div><strong id="request-status">Loading request</strong><p id="request-detail">Reading the competition brief…</p></div>
+          </div>
+        </section>
+
+        <section class="panel" id="approval-panel" aria-labelledby="approval-title">
+          <div class="panel-head"><div><h2 id="approval-title">Human approval</h2><p>Review the exact material that would be recorded.</p></div><span id="approval-status" class="tag">Waiting</span></div>
+          <div id="proposal-view" class="proposal-view"></div>
+          <p id="approval-note" class="muted empty">Complete the request to view a proposal.</p>
+          <div class="form-actions">
+            <button class="button primary" id="approve-button" type="button" disabled>Approve and record</button>
+            <button class="button secondary" id="decline-button" type="button" disabled>Decline</button>
+            <button class="button secondary" id="retry-button" type="button" disabled>Retry approval</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="panel" id="source-panel" aria-labelledby="source-title">
+          <div class="panel-head"><div><h2 id="source-title">Competition brief</h2><p id="brief-title">Exact source excerpts</p></div><span id="source-count" class="tag">Source</span></div>
+          <div class="sources" id="source-list"></div>
+          <p class="muted empty" id="source-empty">Loading sources…</p>
+          <p class="source-version" id="source-version"></p>
+        </section>
+
+        <section class="panel tool-panel" id="tool-panel" aria-labelledby="tool-title">
+          <div class="panel-head"><div><h2 id="tool-title">Test portal tool</h2><p id="tool-detail">Waiting for approval.</p></div><span class="tag" id="tool-status">Idle</span></div>
+        </section>
+
+        <section class="panel" id="receipt-panel" aria-labelledby="receipt-title">
+          <div class="panel-head"><div><h2 id="receipt-title">Receipt</h2><p id="receipt-detail">A successful write includes a record read back from the portal.</p></div><span class="tag" id="receipt-status">Pending</span></div>
+          <dl class="receipt-fields" id="receipt-content"></dl>
+          <div class="form-actions"><button class="button secondary" id="export-receipt" type="button" disabled>Download receipt JSON</button></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel portal-panel" id="portal" aria-labelledby="portal-title">
+      <div class="panel-head"><div><h2 id="portal-title">Portal records</h2><p>Read directly from the test portal.</p></div><span class="tag" id="record-count" aria-live="polite">Loading</span></div>
+      <div id="record-list" class="record-list"></div>
+    </section>
+    <p class="bottom-note">Fictional entries · isolated test portal · reload restores the last saved proposal in this tab without submitting it.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "auftrag-mit-beleg",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "test": "node --no-warnings --test tests/worker.test.mjs",
+    "check": "node --check worker/index.mjs && node --check web/client.js"
+  }
+}

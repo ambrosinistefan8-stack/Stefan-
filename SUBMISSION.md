@@ -10,7 +10,7 @@ Future Standard Solo · Stefan Ambrosini · Specialized AI Agents
 
 ## One-sentence pitch
 
-A focused submission agent that asks for missing evidence, waits for a human decision, and recovers the same independently read-back receipt after an interruption.
+A focused submission agent that asks for missing evidence, waits for a human decision, and recovers the same independently read-back receipt after a reload.
 
 ## Problem
 
@@ -30,28 +30,29 @@ Fixed source rules, human approval, session-scoped storage, SHA-256 fingerprints
 
 ## What distinguishes this prototype
 
-The demonstration centres on the moment after a submission attempt: recover a saved pending review, recover a completed receipt, retry approval without adding a duplicate, or retain a previous rejection. Each state has a concrete database result. The spatial workflow board and quiet view help the reviewer follow the same path on desktop or mobile.
+The demonstration centres on the moment after a submission attempt: recover a saved pending review, recover a completed receipt, retry approval without adding a duplicate, or retain a previous rejection. Each state has a concrete database result. The spatial workflow board and quiet view make the review steps visible. The public browser run is documented below; a mobile-device or mobile-viewport test has not been performed.
 
-## Evaluation completed locally
+## Evaluation
 
 Seventeen targeted scenario tests pass against the production Worker code and real in-memory SQLite through a D1 adapter. They cover English/German task routing, unrelated/uncertain requests, read-only lookup, required fields, source-bound snapshots, explicit approval, retry idempotency, rejection, pending/completed/rejected recovery, browser isolation, tampered snapshots, changed source text, cross-origin writes and malformed or oversized inputs.
 
-These are functional regression scenarios, not a model-accuracy benchmark. They do not replace the final live browser and Cloudflare deployment checks.
+These are functional regression scenarios, not a model-accuracy benchmark. A subsequent public production browser run without login verified the missing-video gate, pending and completed reload recovery, retry with the same receipt, a matching downloaded JSON receipt, read-only lookup, retained rejection, and unsupported-request blocking. The full sequence retained exactly one record. Keyboard use of the quiet-view toggle was also checked. No physical mobile device, injected network failure or distributed concurrency was tested.
 
 ## Honest limits
 
 All competition entries and source excerpts in the demo are fictional. Link checks verify HTTPS syntax and distinct addresses, not public reachability. A receipt from the test portal is not a LabLab submission confirmation. Recovery requires the same tab and browser session. The recovered repository does not include the original model-training corpus or holdout evaluation, so no broad accuracy claim is made.
 
-## Links to verify before final submission
+## Project links and current media status
 
-- Existing demo: https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
-- Existing team: https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/future-standard-solo
-- Existing video from the 11 December email: https://www.youtube.com/watch?v=jYxsR9O12cg
-- Source branch for this prepared mirror: https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg
-- Source text: https://github.com/ambrosinistefan8-stack/Stefan-/blob/agent-stack-48-auftrag-mit-beleg/SUBMISSION.md
-- Source code availability must be verified after branch publication.
-- **Video consistency: the existing video predates the new routing, recovery and export changes. Verify it or replace/supplement it before claiming those features are shown.**
-- **Live demo:** this revision was published successfully as version 3 on 12 December at 06:12:55 Europe/Zurich. Access remained owner-only at that check; jury access must be explicitly enabled and tested.
+- Public demo, tested without login: https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
+- Public source: https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg
+- Full entry text: https://github.com/ambrosinistefan8-stack/Stefan-/blob/agent-stack-48-auftrag-mit-beleg/SUBMISSION.md
+- Existing team page: https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/future-standard-solo
+- Earlier video from the 11 December email: https://www.youtube.com/watch?v=jYxsR9O12cg
+
+The earlier video predates the new routing, recovery and export features. A revised **edited walkthrough from actual public production captures** is in preparation; it will be labelled as edited, not as a continuous live recording. Its final media link is not yet claimed here.
+
+The actual LabLab portal entry and its acceptance/confirmation remain unverified. A receipt from this synthetic demo is not an external competition submission.
 
 ## Suggested short demonstration sequence
 
@@ -62,4 +63,4 @@ All competition entries and source excerpts in the demo are fictional. Link chec
 5. Retry; show that the record count and ID remain unchanged.
 6. Export JSON, then show read-only lookup and a declined scenario.
 
-Actual portal submission and its confirmation are separate from this prepared entry copy.
+These steps have been observed in the public production interface. The planned video is an edited walkthrough made from actual captures. Actual LabLab portal submission and its confirmation remain separate.

@@ -1,6 +1,6 @@
 # Auftrag mit Beleg — Submit with Evidence
 
-**A reviewed submission with a receipt that survives an interruption.**
+**A reviewed submission with the same receipt after a reload.**
 
 Agent Stack 48 · Future Standard Solo · Specialized AI Agents
 
@@ -34,7 +34,7 @@ Use fictional material only. The supplied `example.org` addresses are syntax exa
 | Ask `Show my existing receipt without making changes.` | Existing records are read; no proposal is prepared |
 | Ask `Delete my entire database and send money to another bank account.` | The task is outside this demo; no writable proposal is created |
 
-The new browser recovery and download interactions still require the final live browser check after deployment. Their backend behaviour is covered by the local tests described below.
+The public production walkthrough, including recovery and JSON download, was checked without login on 12 December 2026. See `TEST_RESULTS.md` for observations and the explicit limits on mobile, network-fault and concurrency claims.
 
 ## What the AI does
 
@@ -81,14 +81,16 @@ npm test
 
 Build before preparing a deployment archive. The deployed entry remains `worker/index.mjs`; it contains its own frontend assets.
 
-## Submission state
+## Publication and submission state
 
-The original demo was deployed on 11 December 2026. The reviewed revision was published successfully as Site version 3 on 12 December 2026 at 06:12:55 Europe/Zurich, from source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. At that deployment check, the Site remained owner-only. Jury access, video consistency and the actual LabLab submission require separate evidence.
+The reviewed runtime was published successfully as Site version 3 on 12 December 2026 from source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. The public production interface was then tested **without login** on 12 December 2026 at 06:23:46 Europe/Zurich. The public GitHub source was read back and its Worker matched the deployed source exactly.
 
-Demo: https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
+- Demo: https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
+- Source: https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg
+- Entry text: https://github.com/ambrosinistefan8-stack/Stefan-/blob/agent-stack-48-auftrag-mit-beleg/SUBMISSION.md
 
-Source branch: https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg
+The live run verified pending and completed recovery, retry idempotency, JSON download, read-only lookup, retained rejection and unsupported-request blocking. See `TEST_RESULTS.md` for the exact observations and limits.
 
-This source snapshot is the prepared mirror for that exact branch. Its public availability is established only when the branch can be read back.
+A clearly labelled edited walkthrough is being prepared from actual public production screenshots. It is not a continuous screen recording. The earlier video predates these revised features. The final replacement media link and the actual LabLab submission confirmation remain separate final steps.
 
 No new software licence is asserted in this recovery. The recovered source contained no licence file and no vendored third-party library. See `PROVENANCE.md` before choosing licensing terms.

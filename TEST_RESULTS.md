@@ -38,13 +38,55 @@ These model scores describe those two examples only. They are not accuracy or ca
 
 The build embeds `web/index.html`, `web/client.js` and `web/style.css` into the existing single-file Worker. JavaScript syntax is checked for the Worker and browser script. The runtime and test setup add no npm dependency.
 
-## Deployment evidence and remaining checks
+## Public production browser verification
 
-- Deployment completed: the native Sites publish result reported success for version 3 at 06:12:55 Europe/Zurich on 12 December 2026, using source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. Runtime archive bytes matched the committed Worker.
-- Test jury access in an unauthenticated browser. The existing Site was owner-only when inspected.
-- Exercise the new visual recovery and JSON download in the real browser, including mobile layout and keyboard use.
-- Confirm that the public source link loads the exact submitted revision.
-- Verify or update the existing video because it predates these improvements.
-- Capture the actual LabLab submission confirmation. A demo receipt cannot substitute for it.
+Observed on **12 December 2026, 06:23:46 Europe/Zurich** at:
 
-No distributed-concurrency load test, model holdout benchmark, third-party penetration test or real external-portal submission is claimed here.
+https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
+
+The interface was accessible without login and used the published production Worker from source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. The following checks were observed through the actual public UI:
+
+| Step | Observed result |
+|---|---|
+| Missing video | No proposal and zero records |
+| Prepare complete material | Exact reviewed proposal displayed; zero records |
+| Reload while pending | Same proposal restored; human decision still required; zero records |
+| Approve | Receipt ID and snapshot displayed; one record |
+| Reload after approval | Same receipt ID; one record |
+| Retry approval | Existing receipt reused; same ID and one record |
+| Download receipt JSON | File downloaded and parsed; receipt ID and fingerprint matched the visible result |
+| Lookup | Read-only result; no writable proposal; same one record |
+| Decline separate scenario | No additional receipt; original one record retained |
+| Reload declined scenario | Earlier rejection remained in force |
+| Unrelated request with complete links | No writable proposal; same one record |
+| Quiet view via keyboard | Enter activated the toggle; `aria-pressed` became `true` |
+| Model explanation | Explicit local classifier/no generative LLM disclosure and HTTPS-syntax-only limitation visible |
+
+### Sample-run evidence
+
+This is a **synthetic test-portal receipt**, not proof of a LabLab competition submission.
+
+- Receipt: `B-7D2F68A210B74926`
+- Proposal: `P-efcfc4c925f74987b7273c8fbbcd1f1b`
+- Final record count after approval, reload, retry, lookup, decline and unsupported task: **1**
+- Proposal fingerprint: `f86c5846944fdf35836171ca84b73418d63ede9d0cd1390ab65e2b5770f40a94`
+- Source version: `synthetic-brief-v1`
+- Source digest: `5199b8af8d99e227b45fd7a9d0dbb36be42163f539b6f77ad9ff3a4db3199a76`
+
+The downloaded JSON agreed with the visible receipt ID and fingerprint. It contained fictional example.org addresses and the synthetic source excerpts.
+
+### Exact limits
+
+- No physical Android device or mobile viewport was tested.
+- Reload was tested. No actual network interruption was injected.
+- No distributed-concurrency or external-portal-integration test was performed.
+- Keyboard verification covered the quiet-view toggle; it is not a full accessibility audit.
+- Captures come from the actual public production UI. The planned walkthrough is edited from captures; it is not continuous video recording.
+
+## Deployment and code evidence
+
+The native publish result reported success for Site version 3 at 06:12:55 Europe/Zurich on 12 December. Runtime archive bytes matched source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. The public GitHub Worker was subsequently read back; Git blob `95e7ecfe27076078c19d394b34313ffabc597a4a` matched the same local/deployed Worker.
+
+## Still separate from these checks
+
+The final edited media file/link and the actual LabLab submission confirmation are not asserted here. No model holdout benchmark, penetration test, mobile-device test, injected-network-fault test or distributed-concurrency result is claimed.

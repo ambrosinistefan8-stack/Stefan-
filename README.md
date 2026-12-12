@@ -83,14 +83,22 @@ Build before preparing a deployment archive. The deployed entry remains `worker/
 
 ## Publication and submission state
 
-The reviewed runtime was published successfully as Site version 3 on 12 December 2026 from source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. The public production interface was then tested **without login** on 12 December 2026 at 06:23:46 Europe/Zurich. The public GitHub source was read back and its Worker matched the deployed source exactly.
+LabLab confirmed successful submission on **12 December 2026 at 06:28:19 Europe/Zurich**. The portal displayed:
 
-- Demo: https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
-- Source: https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg
-- Entry text: https://github.com/ambrosinistefan8-stack/Stefan-/blob/agent-stack-48-auftrag-mit-beleg/SUBMISSION.md
+> You have successfully submitted your project for the AGENT STACK 48 - AI Agents & Tools Hackathon event!
 
-The live run verified pending and completed recovery, retry idempotency, JSON download, read-only lookup, retained rejection and unsupported-request blocking. See `TEST_RESULTS.md` for the exact observations and limits.
+The project page and its submitted video, presentation and source links are published. Judging is in progress; this confirmation is not a judging result or an award.
 
-A clearly labelled edited walkthrough is being prepared from actual public production screenshots. It is not a continuous screen recording. The earlier video predates these revised features. The final replacement media link and the actual LabLab submission confirmation remain separate final steps.
+- [Published LabLab project](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/future-standard-solo/auftrag-mit-beleg-submit-with-evidence)
+- [Public demo](https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/)
+- [Public source](https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg)
+- [Submitted walkthrough video — 150 seconds, silent](https://storage.googleapis.com/lablab-video-submissions/submissions/c2oa37jpc0s4b2hpkeyi8kdt/b3n2qms4tsq4h9ln4lznrldz/video/video_syoaj25efriq0d39omasv1mb.mp4)
+- [Submitted presentation PDF](https://storage.googleapis.com/lablab-static-eu/submissions/c2oa37jpc0s4b2hpkeyi8kdt/b3n2qms4tsq4h9ln4lznrldz/presentation/presentation_l8zqqf3qfhth1mswpemq4v34.pdf)
+
+The submitted video is a clearly labelled **edited walkthrough from actual public production captures**, not a continuous screen recording. It is silent and lasts 150 seconds. It replaces the earlier media for this entry.
+
+The runtime was published as Site version 3 from source commit `0e02deee56b54889b62ed923ce6ee012391f7610`. The public production UI was tested without login at 06:23:46 Europe/Zurich on 12 December. Recovery, same-receipt retry, matching JSON export, read-only lookup, retained rejection and unsupported-request blocking were observed. The public Worker matched the deployed source exactly.
+
+`TEST_RESULTS.md` and `PROVENANCE.md` preserve the earlier verification snapshot and its test limits. This section records the subsequent final media publication and actual LabLab submission confirmation. The synthetic demo receipt remains separate from that external portal confirmation.
 
 No new software licence is asserted in this recovery. The recovered source contained no licence file and no vendored third-party library. See `PROVENANCE.md` before choosing licensing terms.

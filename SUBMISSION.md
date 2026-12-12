@@ -42,17 +42,23 @@ These are functional regression scenarios, not a model-accuracy benchmark. A sub
 
 All competition entries and source excerpts in the demo are fictional. Link checks verify HTTPS syntax and distinct addresses, not public reachability. A receipt from the test portal is not a LabLab submission confirmation. Recovery requires the same tab and browser session. The recovered repository does not include the original model-training corpus or holdout evaluation, so no broad accuracy claim is made.
 
-## Project links and current media status
+## Final submission and published assets
 
-- Public demo, tested without login: https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/
-- Public source: https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg
-- Full entry text: https://github.com/ambrosinistefan8-stack/Stefan-/blob/agent-stack-48-auftrag-mit-beleg/SUBMISSION.md
-- Existing team page: https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/future-standard-solo
-- Earlier video from the 11 December email: https://www.youtube.com/watch?v=jYxsR9O12cg
+LabLab confirmed successful submission on **12 December 2026 at 06:28:19 Europe/Zurich**. The portal displayed:
 
-The earlier video predates the new routing, recovery and export features. A revised **edited walkthrough from actual public production captures** is in preparation; it will be labelled as edited, not as a continuous live recording. Its final media link is not yet claimed here.
+> You have successfully submitted your project for the AGENT STACK 48 - AI Agents & Tools Hackathon event!
 
-The actual LabLab portal entry and its acceptance/confirmation remain unverified. A receipt from this synthetic demo is not an external competition submission.
+The project page and its submitted video, presentation and source links are published. Judging is in progress; this confirmation is not a judging result or an award.
+
+- [Published LabLab project](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/future-standard-solo/auftrag-mit-beleg-submit-with-evidence)
+- [Public demo](https://auftrag-mit-beleg-agent-stack-48.ambrosinistefan8.chatgpt.site/)
+- [Public source](https://github.com/ambrosinistefan8-stack/Stefan-/tree/agent-stack-48-auftrag-mit-beleg)
+- [Submitted walkthrough video — 150 seconds, silent](https://storage.googleapis.com/lablab-video-submissions/submissions/c2oa37jpc0s4b2hpkeyi8kdt/b3n2qms4tsq4h9ln4lznrldz/video/video_syoaj25efriq0d39omasv1mb.mp4)
+- [Submitted presentation PDF](https://storage.googleapis.com/lablab-static-eu/submissions/c2oa37jpc0s4b2hpkeyi8kdt/b3n2qms4tsq4h9ln4lznrldz/presentation/presentation_l8zqqf3qfhth1mswpemq4v34.pdf)
+
+The submitted video is a **150-second, silent edited walkthrough from actual public production captures**. It is explicitly labelled as edited, not as a continuous live recording. The presentation PDF is the version published with the LabLab entry.
+
+The actual LabLab submission confirmation is separate from the fictional test-portal receipt used inside the demo.
 
 ## Suggested short demonstration sequence
 
@@ -63,4 +69,4 @@ The actual LabLab portal entry and its acceptance/confirmation remain unverified
 5. Retry; show that the record count and ID remain unchanged.
 6. Export JSON, then show read-only lookup and a declined scenario.
 
-These steps have been observed in the public production interface. The planned video is an edited walkthrough made from actual captures. Actual LabLab portal submission and its confirmation remain separate.
+These steps were observed in the public production interface. The published video is an edited walkthrough made from actual captures. The final LabLab submission was subsequently confirmed as recorded above; no judging outcome is claimed.
